@@ -1,0 +1,9 @@
+{
+  "fixtureAsOfDate": "2026-12-02",
+  "standardReturnWindowDays": 30,
+  "blanketOrderReleaseWindowDays": 90,
+  "standardFeePctWhenAccountValueBlank": 15,
+  "contractualZeroFeeIsExplicit": true,
+  "feeCalculationImplemented": false,
+  "defectiveProductRoute": "Warranty claim"
+}

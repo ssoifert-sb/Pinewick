@@ -1,0 +1,12 @@
+.prototype-shell {
+    max-width: 72rem;
+    margin-inline: auto;
+}
+
+.policy-summary {
+    border-inline-start: 0.25rem solid var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.line-card {
+    background: var(--slds-g-color-neutral-base-100, #ffffff);
+}

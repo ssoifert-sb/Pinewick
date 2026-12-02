@@ -1,0 +1,10 @@
+fixtureKey,account,order,productName,categoryCode,quantityShipped,unit,shipDate,daysSinceShipmentAtSeedDate,demoOnly,provenance
+fittings-50,Brightline Mechanical,DEMO-BL-STD-001,Fittings,FST,50,Each,2026-11-20,12,false,fact-sheet
+aerosol-lubricant,Brightline Mechanical,DEMO-BL-STD-001,Aerosol lubricant,CHM,4,Cases,2026-11-20,12,false,fact-sheet
+cordless-drill,Brightline Mechanical,DEMO-BL-STD-001,Serialized cordless drill,PWR,1,Each,2026-10-23,40,false,fact-sheet
+cut-hose,Brightline Mechanical,DEMO-BL-STD-001,Cut hose,CTL,30,Feet,2026-11-20,12,false,fact-sheet
+fittings-second-line,Brightline Mechanical,DEMO-BL-STD-001,Fittings - second order line,FST,10,Each,2026-11-20,12,false,fact-sheet
+special-order-demo,Brightline Mechanical,DEMO-BL-STD-001,Special-order valve - example,SPO,1,Each,2026-11-20,12,true,synthetic acceptance-criteria example
+opened-safety-demo,Brightline Mechanical,DEMO-BL-STD-001,Opened safety eyewear - example,SAF,1,Each,2026-11-20,12,true,synthetic acceptance-criteria example
+used-power-tool-demo,Brightline Mechanical,DEMO-BL-STD-001,Used impact driver - example,PWR,1,Each,2026-11-20,12,true,synthetic acceptance-criteria example
+blanket-fitting-demo,Brightline Mechanical,DEMO-BL-REL-001,Fittings - release example,FST,10,Each,2026-09-23,70,true,synthetic quantity/product; source does not specify release line details
