@@ -1,0 +1,69 @@
+{
+  "packageName": "pinewick-returns-prototype-scenario",
+  "fixtureOnly": true,
+  "seedAsOfDate": "2026-12-02",
+  "notes": [
+    "Record keys in this file are fixture keys, not Salesforce record IDs.",
+    "Facts marked fact-sheet are copied from the Pinewick Org Fact Sheet.",
+    "Demo-only records exist only to exercise the acceptance-criteria edge cases and are not asserted as Pinewick production data.",
+    "This schema targets the Pinewick fact-sheet model. It is not import-ready for orgfarm-b76a212309-dev-ed, whose live schema does not include the fact-sheet custom fields or OrderSummary objects."
+  ],
+  "policy": {
+    "standardReturnWindowDays": 30,
+    "blanketOrderReleaseWindowDays": 90,
+    "standardRestockingFeePctWhenSourceBlank": 15,
+    "feeCalculationImplemented": false,
+    "defectiveItemsRoute": "warranty-claim"
+  },
+  "records": {
+    "Account": [
+      {
+        "fixtureKey": "brightline",
+        "Name": "Brightline Mechanical",
+        "Account_Terms__c": "Net 30",
+        "Restocking_Fee_Pct__c": 0,
+        "Home_Branch__c": "Branch 03 (Dayton)",
+        "Blanket_Order_Customer__c": true,
+        "buyerDisplayName": "Carla Mendes",
+        "provenance": "fact-sheet"
+      },
+      {
+        "fixtureKey": "keller",
+        "Name": "Keller Facilities Group",
+        "Account_Terms__c": "Net 30",
+        "Restocking_Fee_Pct__c": null,
+        "standardFeeFallbackPct": 15,
+        "Home_Branch__c": "Branch 07 (Fort Wayne)",
+        "Blanket_Order_Customer__c": false,
+        "provenance": "fact-sheet; standard fee is described as 15% when source value is blank"
+      }
+    ],
+    "OrderSummary": [
+      {
+        "fixtureKey": "brightline-standard",
+        "AccountFixtureKey": "brightline",
+        "OrderNumber": "DEMO-BL-STD-001",
+        "OrderType": "Standard",
+        "provenance": "synthetic order number; story scenario represents Brightline's standard order"
+      },
+      {
+        "fixtureKey": "brightline-blanket-release",
+        "AccountFixtureKey": "brightline",
+        "OrderNumber": "DEMO-BL-REL-001",
+        "OrderType": "Blanket Order Release",
+        "provenance": "synthetic order number; release-shipment scenario from fact sheet"
+      }
+    ],
+    "OrderItemSummary": [
+      {"fixtureKey":"fittings-50","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Fittings","Category_Code__c":"FST","QuantityShipped":50,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"provenance":"fact-sheet"},
+      {"fixtureKey":"aerosol-lubricant","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Aerosol lubricant","Category_Code__c":"CHM","QuantityShipped":4,"QuantityUnitOfMeasure":"Cases","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"provenance":"fact-sheet"},
+      {"fixtureKey":"cordless-drill","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Serialized cordless drill","Category_Code__c":"PWR","QuantityShipped":1,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-10-23","daysSinceShipmentAtSeedDate":40,"Serialized__c":true,"Warranty_Months__c":24,"provenance":"fact-sheet; used/unused condition is not supplied"},
+      {"fixtureKey":"cut-hose","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Cut hose","Category_Code__c":"CTL","QuantityShipped":30,"QuantityUnitOfMeasure":"Feet","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"provenance":"fact-sheet"},
+      {"fixtureKey":"fittings-second-line","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Fittings · second order line","Category_Code__c":"FST","QuantityShipped":10,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"provenance":"fact-sheet"},
+      {"fixtureKey":"special-order-demo","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Special-order valve · example","Category_Code__c":"SPO","QuantityShipped":1,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"demoOnly":true,"provenance":"synthetic acceptance-criteria example; not in fact-sheet order data"},
+      {"fixtureKey":"opened-safety-demo","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Opened safety eyewear · example","Category_Code__c":"SAF","QuantityShipped":1,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"opened":true,"demoOnly":true,"provenance":"synthetic acceptance-criteria example; not in fact-sheet order data"},
+      {"fixtureKey":"used-power-tool-demo","OrderSummaryFixtureKey":"brightline-standard","ProductName":"Used impact driver · example","Category_Code__c":"PWR","QuantityShipped":1,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-11-20","daysSinceShipmentAtSeedDate":12,"used":true,"demoOnly":true,"provenance":"synthetic acceptance-criteria example; not in fact-sheet order data"},
+      {"fixtureKey":"blanket-fitting-demo","OrderSummaryFixtureKey":"brightline-blanket-release","ProductName":"Fittings · release example","Category_Code__c":"FST","QuantityShipped":10,"QuantityUnitOfMeasure":"Each","Ship_Date__c":"2026-09-23","daysSinceShipmentAtSeedDate":70,"demoOnly":true,"provenance":"synthetic quantity/product example; fact sheet specifies a release shipped 70 days ago but not its line details"}
+    ]
+  }
+}

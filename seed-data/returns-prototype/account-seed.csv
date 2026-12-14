@@ -1,0 +1,3 @@
+fixtureKey,Name,Account_Terms__c,Restocking_Fee_Pct__c,standardFeeFallbackPct,Home_Branch__c,Blanket_Order_Customer__c,buyerDisplayName,provenance
+brightline,Brightline Mechanical,Net 30,0,,Branch 03 (Dayton),true,Carla Mendes,fact-sheet
+keller,Keller Facilities Group,Net 30,,15,Branch 07 (Fort Wayne),false,,fact-sheet; blank fee should use 15 percent

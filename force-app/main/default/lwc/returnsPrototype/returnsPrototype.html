@@ -1,0 +1,145 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:orders">
+        <div class="slds-p-around_medium prototype-shell">
+            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_medium" role="status">
+                <span>{labels.demoBanner}</span>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-combobox
+                        label={labels.selectAccount}
+                        value={selectedAccountId}
+                        options={accountOptions}
+                        onchange={handleAccountChange}>
+                    </lightning-combobox>
+                </div>
+                <template lwc:if={hasOrders}>
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                        <lightning-combobox
+                            label={labels.selectOrder}
+                            value={selectedOrderId}
+                            options={orderOptions}
+                            onchange={handleOrderChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+            </div>
+
+            <template lwc:if={selectedAccount}>
+                <section class="slds-box slds-theme_default slds-m-top_medium policy-summary" aria-label={labels.feeContext}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                            <p class="slds-text-title_caps">{labels.accountTerms}</p>
+                            <p>{selectedAccount.terms}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                            <p class="slds-text-title_caps">{labels.feeContext}</p>
+                            <p>{feeSummary}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                            <p class="slds-text-title_caps">{labels.branch}</p>
+                            <p>{selectedAccount.homeBranch}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                            <p class="slds-text-title_caps">{labels.buyer}</p>
+                            <p>{selectedAccount.buyer}</p>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <template lwc:if={selectedOrder}>
+                <section class="slds-m-top_large">
+                    <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div>
+                            <h2 class="slds-text-heading_small">{labels.orderItems}: {selectedOrder.orderNumber}</h2>
+                            <p class="slds-text-body_small">{selectedOrder.orderTypeLabel} · {selectedOrder.releaseDescription}</p>
+                        </div>
+                    </div>
+                    <div class="slds-notify slds-notify_alert slds-alert_info slds-m-bottom_medium" role="note">
+                        <span>{labels.windowNote} {labels.quantityHint}</span>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small">
+                        <div class="slds-col slds-grow-none">
+                            <lightning-button label={labels.selectAllEligible} onclick={handleSelectAll} disabled={selectAllDisabled}></lightning-button>
+                        </div>
+                        <div class="slds-col slds-grow-none">
+                            <lightning-button label={labels.clearSelection} onclick={handleClearSelection} disabled={clearSelectionDisabled}></lightning-button>
+                        </div>
+                    </div>
+
+                    <template for:each={lineViews} for:item="line">
+                        <article key={line.id} class="slds-box slds-m-bottom_small line-card">
+                            <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-gutters">
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                                    <lightning-input
+                                        type="checkbox"
+                                        label={line.productName}
+                                        checked={line.selected}
+                                        disabled={line.checkboxDisabled}
+                                        data-line-id={line.id}
+                                        onchange={handleSelection}>
+                                    </lightning-input>
+                                    <p class="slds-text-body_small slds-m-left_large">{line.categoryDisplay} · {line.shippedQuantity} {line.unit} shipped · {line.shipDate} · {line.daysSinceShipment} days ago</p>
+                                    <template lwc:if={line.demoOnly}>
+                                        <lightning-badge label={labels.syntheticBadge}></lightning-badge>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-12">
+                                    <span class={line.statusClass}>{line.statusText}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
+                                    <lightning-input
+                                        type="number"
+                                        label={labels.quantityLabel}
+                                        value={line.returnQuantity}
+                                        min="1"
+                                        max={line.shippedQuantity}
+                                        step="1"
+                                        disabled={line.quantityDisabled}
+                                        data-line-id={line.id}
+                                        onchange={handleQuantityChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                            <template lwc:if={line.ineligibleReason}>
+                                <p class="slds-text-color_error slds-m-top_x-small slds-m-left_large">{line.ineligibleReason}</p>
+                            </template>
+                            <div class="slds-m-top_x-small slds-m-left_large">
+                                <lightning-button
+                                    variant="base"
+                                    label={line.defectButtonLabel}
+                                    data-line-id={line.id}
+                                    onclick={handleDefectiveToggle}>
+                                </lightning-button>
+                            </div>
+                        </article>
+                    </template>
+                </section>
+
+                <template lwc:if={submitted}>
+                    <section class="slds-box slds-theme_success slds-m-top_medium" role="status">
+                        <h2 class="slds-text-heading_small">{labels.requestSubmitted}</h2>
+                        <p class="slds-m-top_x-small">{submissionSummary}</p>
+                        <ul class="slds-list_dotted slds-m-top_x-small">
+                            <template for:each={submittedLines} for:item="line">
+                                <li key={line.id}>{line.productName} · {line.returnQuantity} {line.unit}</li>
+                            </template>
+                        </ul>
+                        <p class="slds-m-top_small">{labels.notPersisted}</p>
+                        <lightning-button class="slds-m-top_small" label={labels.startAnother} onclick={handleStartAnother}></lightning-button>
+                    </section>
+                </template>
+                <template lwc:else>
+                    <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+                        <lightning-button variant="brand" label={labels.submit} onclick={handleSubmit} disabled={submitDisabled}></lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="slds-box slds-theme_info slds-m-top_medium" role="status">{labels.noOrder}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
