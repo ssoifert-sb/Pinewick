@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credited_Requires_Credit_Memo</fullName>
+    <active>true</active>
+    <description>SS2-7: a return is never Credited without the ERP credit memo number and amount.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Return_Receipt_Status__c, &quot;Credited&quot;), OR(ISBLANK(Credit_Memo_Number__c), ISBLANK(Credit_Memo_Amount__c)))</errorConditionFormula>
+    <errorDisplayField>Return_Receipt_Status__c</errorDisplayField>
+    <errorMessage>A return can only be Credited once the ERP credit memo number and amount are recorded.</errorMessage>
+</ValidationRule>

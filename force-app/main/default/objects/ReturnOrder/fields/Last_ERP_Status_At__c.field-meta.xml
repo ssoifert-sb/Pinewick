@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_ERP_Status_At__c</fullName>
+    <description>SS2-7: event time of the newest ERP status applied; older events are ignored.</description>
+    <label>Last ERP Status At</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

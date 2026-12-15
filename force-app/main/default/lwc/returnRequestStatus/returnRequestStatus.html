@@ -3,6 +3,17 @@
         <article class="slds-card slds-p-around_medium">
             <h2 class="slds-text-heading_small">Return {returnNumber}</h2>
             <p class="slds-m-top_x-small"><strong>Status:</strong> {statusLabel}</p>
+            <template lwc:if={showTimeline}>
+                <ol class="slds-m-top_small timeline">
+                    <template for:each={timeline} for:item="step">
+                        <li key={step.key} class={step.className}><span aria-hidden="true">{step.marker}</span> {step.label}</li>
+                    </template>
+                </ol>
+            </template>
+            <template lwc:if={isCredited}>
+                <p class="slds-m-top_x-small"><strong>Credit memo:</strong> {creditMemoNumber} ·
+                    <lightning-formatted-number value={creditMemoAmount} format-style="currency"></lightning-formatted-number></p>
+            </template>
             <template lwc:if={isApprovalPending}>
                 <p class="slds-m-top_x-small">This return needs approval. We will email you when it is decided.</p>
             </template>

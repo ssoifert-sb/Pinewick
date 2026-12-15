@@ -191,3 +191,41 @@ warrantyClaimList (LWR page): the buyer's claims with buyer-safe status (Submitt
 - The final buyer status model and warranty-team routing (align with SS2-8 / PIN-6).
 - Whether `lightning-file-upload` works on the Pinewick LWR site for buyer users, and the evidence size limits.
 - The ERP shipment-serial integration that populates `Shipped_Serial_Numbers__c`.
+
+## SS2-7 Track return status and receive updates
+
+Buyer-facing lifecycle on the shared ReturnOrder: `Return_Receipt_Status__c` moves Requested → RMA Issued → In Transit → Received → Credited.
+
+```
+SS2-3 registers the return       → Requested     (trigger, from RMA_Submission_Status__c)
+SS2-3 stores ERP_RMA_Number__c   → RMA Issued    (trigger; SS2-3's RMA + instructions email is this step's email)
+ERP status data only:
+  POST /services/apexrest/pinewick/return-status   (middleware: status-query rows or nightly credit-memo file)
+  ReturnStatusPoller (optional scheduled pull via ErpReturnStatusClient, off by default)
+      → ReturnLifecycleService.applyErpUpdates → In Transit / Received / Credited (+ credit memo number and amount)
+Each actual transition to In Transit, Received or Credited → one buyer email
+returnRequestStatus (LWR) shows the timeline, the RMA number, and the credit memo number and amount once credited
+```
+
+### Rules (`ReturnLifecycle`)
+- **Forward only:** an older event (by `eventTime` against `Last_ERP_Status_At__c`) or a lower-ranked status never moves a return back. Events in one batch are applied oldest first.
+- **Credited:** only with a credit memo number AND amount. Otherwise the last confirmed status stays (for example Received while nightly credit posting is pending). The `Credited_Requires_Credit_Memo` validation rule enforces this for every channel.
+- **The RMA-creation response never sets Received or Credited.**
+- **ERP codes:** `RMA_ISSUED`, `IN_TRANSIT`/`SHIPPED`, `RECEIVED`/`PARTIALLY_RECEIVED`, `CREDITED`/`CREDIT_MEMO_POSTED`. Unknown codes are ignored and reported back to the caller.
+
+### Metadata
+- **ReturnOrder fields:** `Return_Receipt_Status__c`, `Credit_Memo_Number__c`, `Credit_Memo_Amount__c`, `Last_ERP_Status_At__c`. `ERP_RMA_Number__c` is now an External ID, so status rows match by RMA number.
+- **Validation rule:** `Credited_Requires_Credit_Memo`
+- **Settings:** `Status_Poll_Enabled__c` (off), `ERP_Status_Path__c` (`/rma/status`)
+- **Apex:** `ReturnLifecycle`, `ReturnLifecycleService`, `ReturnStatusRestResource`, `ReturnStatusPoller`, `ErpReturnStatusClient`, `ReturnLifecycleTest`. `ReturnOrderTrigger` now also derives the status and sends the transition emails.
+- **LWC:** `returnRequestStatus` gains the timeline and credit memo display.
+- **Access:**
+  - `Pinewick_Returns_Integration` (new): for the middleware user; endpoint access plus edit on the lifecycle fields.
+  - Buyer permission set: read access to the new fields.
+
+### Open
+- **Status query:** cadence and retry policy. If polling is chosen, schedule `ReturnStatusPoller`; it handles 200 open returns per run.
+- **Partial receipt, rejected lines and per-line credits:** a partial receipt currently maps to Received and the buyer sees one return-level status.
+- **Out-of-order events:** the newest event time wins, and the status never moves backward. Confirm with Pinewick.
+- **ERP contracts:** the status-query contract and nightly-file schema. Codes and payload live only in `ReturnLifecycle` / `ErpReturnStatusClient`.
+- **Legacy `Status__c` (New/Sent/Closed):** the TAC names it, but it doesn't exist in the org, so there's nothing to preserve.
