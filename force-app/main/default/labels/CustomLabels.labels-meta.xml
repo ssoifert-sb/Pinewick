@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>ReturnApprovalManagedStateError</fullName>
+        <categories>Returns</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return approval state is managed by the approval service</shortDescription>
+        <value>Only the return approval process can change the approval eligibility or release status.</value>
+    </labels>
+</CustomLabels>

@@ -9,7 +9,6 @@
         <type>owner</type>
     </allowedSubmitters>
     <approvalPageFields>
-        <field>ReturnOrderNumber</field>
         <field>Approval_Trigger_Reason__c</field>
         <field>Order_Total_For_Approval__c</field>
         <field>Account</field>

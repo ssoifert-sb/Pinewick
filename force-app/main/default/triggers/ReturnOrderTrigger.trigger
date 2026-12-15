@@ -9,6 +9,7 @@
  */
 trigger ReturnOrderTrigger on ReturnOrder (before insert, before update, after insert, after update) {
     if (Trigger.isBefore) {
+        ReturnApprovalFieldGuard.enforceManagedFields(Trigger.new, Trigger.isUpdate ? Trigger.oldMap : null);
         if (Trigger.isUpdate) {
             ReturnApprovalService.enforceDecisionReason(Trigger.new, Trigger.oldMap);
         }
