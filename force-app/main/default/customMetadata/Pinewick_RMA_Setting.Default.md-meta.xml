@@ -34,4 +34,12 @@
         <field>Callout_Timeout_Ms__c</field>
         <value xsi:type="xsd:double">30000</value>
     </values>
+    <values>
+        <field>Approval_Threshold__c</field>
+        <value xsi:type="xsd:double">2000</value>
+    </values>
+    <values>
+        <field>Fee_Required_Reason__c</field>
+        <value xsi:type="xsd:string">Fee Required</value>
+    </values>
 </CustomMetadata>

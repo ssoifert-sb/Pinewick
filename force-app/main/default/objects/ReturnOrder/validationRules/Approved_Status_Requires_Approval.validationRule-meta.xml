@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Status_Requires_Approval</fullName>
+    <active>true</active>
+    <description>SS2-4: a return over the threshold or with a Fee Required reason cannot skip approval.</description>
+    <errorConditionFormula>AND(ISCHANGED(Status), ISPICKVAL(Status, &quot;Approved&quot;), Requires_Approval__c, NOT(ISPICKVAL(Approval_Status__c, &quot;Approved&quot;)))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>This return needs approval before it can be set to Approved.</errorMessage>
+</ValidationRule>

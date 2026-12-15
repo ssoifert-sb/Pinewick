@@ -1,0 +1,29 @@
+<template>
+    <template lwc:if={hasData}>
+        <article class="slds-card slds-p-around_medium">
+            <h2 class="slds-text-heading_small">Return {returnNumber}</h2>
+            <p class="slds-m-top_x-small"><strong>Status:</strong> {statusLabel}</p>
+            <template lwc:if={isApprovalPending}>
+                <p class="slds-m-top_x-small">This return needs approval. We will email you when it is decided.</p>
+            </template>
+            <template lwc:if={isRejected}>
+                <p class="slds-m-top_x-small"><strong>Reason:</strong> {decisionReason}</p>
+            </template>
+            <template lwc:if={isApproved}>
+                <p class="slds-m-top_x-small"><strong>Approved:</strong> {decisionReason}</p>
+            </template>
+            <template lwc:if={rmaNumber}>
+                <p class="slds-m-top_x-small"><strong>RMA number:</strong> {rmaNumber}</p>
+                <template lwc:if={isDropoff}>
+                    <p class="slds-m-top_x-small">Hazmat items cannot be shipped. Drop them off at {dropoffBranch} and quote your RMA number.</p>
+                </template>
+                <template lwc:elseif={labelUrl}>
+                    <p class="slds-m-top_x-small"><a href={labelUrl} target="_blank" rel="noopener">Print your return label</a></p>
+                </template>
+            </template>
+        </article>
+    </template>
+    <template lwc:elseif={errorMessage}>
+        <p class="slds-text-color_error">{errorMessage}</p>
+    </template>
+</template>

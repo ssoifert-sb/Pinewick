@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Decision_Requires_Permission</fullName>
+    <active>true</active>
+    <description>SS2-4: branch staff cannot make the approval decision. Approval-process field updates are not subject to validation rules.</description>
+    <errorConditionFormula>AND(ISCHANGED(Approval_Status__c), OR(ISPICKVAL(Approval_Status__c, &quot;Approved&quot;), ISPICKVAL(Approval_Status__c, &quot;Rejected&quot;)), NOT($Permission.Approve_Returns))</errorConditionFormula>
+    <errorDisplayField>Approval_Status__c</errorDisplayField>
+    <errorMessage>Only the returns approver can approve or reject a return.</errorMessage>
+</ValidationRule>

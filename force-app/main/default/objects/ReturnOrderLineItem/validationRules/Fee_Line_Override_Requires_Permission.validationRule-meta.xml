@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_Line_Override_Requires_Permission</fullName>
+    <active>true</active>
+    <description>SS2-4: branch staff cannot override the return fee.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Type, &quot;Fee&quot;), OR(ISCHANGED(UnitPrice), ISCHANGED(TotalLineAmount), ISCHANGED(QuantityReturned)), NOT($Permission.Override_Return_Fee))</errorConditionFormula>
+    <errorDisplayField>UnitPrice</errorDisplayField>
+    <errorMessage>Only the returns approver can change a policy-calculated fee.</errorMessage>
+</ValidationRule>
