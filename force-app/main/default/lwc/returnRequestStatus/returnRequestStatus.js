@@ -13,8 +13,15 @@ import RMA_NUMBER from '@salesforce/schema/ReturnOrder.ERP_RMA_Number__c';
 import RETURN_METHOD from '@salesforce/schema/ReturnOrder.Return_Method__c';
 import LABEL_URL from '@salesforce/schema/ReturnOrder.Carrier_Label_URL__c';
 import DROPOFF_NAME from '@salesforce/schema/ReturnOrder.Dropoff_Location__r.Name';
+import LIFECYCLE from '@salesforce/schema/ReturnOrder.Return_Receipt_Status__c';
+import CREDIT_MEMO_NUMBER from '@salesforce/schema/ReturnOrder.Credit_Memo_Number__c';
+import CREDIT_MEMO_AMOUNT from '@salesforce/schema/ReturnOrder.Credit_Memo_Amount__c';
 
-const FIELDS = [NUMBER, APPROVAL_STATUS, DECISION_REASON, RMA_STATUS, RMA_NUMBER, RETURN_METHOD, LABEL_URL, DROPOFF_NAME];
+// SS2-7: buyer timeline. Received and Credited come only from ERP status data.
+const STEPS = ['Requested', 'RMA Issued', 'In Transit', 'Received', 'Credited'];
+
+const FIELDS = [NUMBER, APPROVAL_STATUS, DECISION_REASON, RMA_STATUS, RMA_NUMBER, RETURN_METHOD, LABEL_URL, DROPOFF_NAME,
+    LIFECYCLE, CREDIT_MEMO_NUMBER, CREDIT_MEMO_AMOUNT];
 
 export default class ReturnRequestStatus extends LightningElement {
     @api recordId;
@@ -66,5 +73,29 @@ export default class ReturnRequestStatus extends LightningElement {
     }
     get dropoffBranch() {
         return this.value(DROPOFF_NAME);
+    }
+    get showTimeline() {
+        return !this.isRejected && !!this.value(LIFECYCLE);
+    }
+    get timeline() {
+        const current = STEPS.indexOf(this.value(LIFECYCLE));
+        return STEPS.map((label, index) => ({
+            label,
+            key: label,
+            className:
+                'slds-progress__item' +
+                (index < current ? ' slds-is-completed' : '') +
+                (index === current ? ' slds-is-active' : ''),
+            marker: index <= current ? '●' : '○'
+        }));
+    }
+    get creditMemoNumber() {
+        return this.value(CREDIT_MEMO_NUMBER);
+    }
+    get creditMemoAmount() {
+        return this.value(CREDIT_MEMO_AMOUNT);
+    }
+    get isCredited() {
+        return this.value(LIFECYCLE) === 'Credited' && !!this.creditMemoNumber;
     }
 }

@@ -37,7 +37,9 @@ public inherited sharing class RmaSettings {
                         Warranty_Claim_URL__c = '/warranty-claim',
                         Serial_Prefill_Enabled__c = false,
                         Warranty_Queue__c = 'Warranty_Claims',
-                        Warranty_Case_Type__c = 'Warranty Claim'
+                        Warranty_Case_Type__c = 'Warranty Claim',
+                        Status_Poll_Enabled__c = false,
+                        ERP_Status_Path__c = '/rma/status'
                 );
             }
         }

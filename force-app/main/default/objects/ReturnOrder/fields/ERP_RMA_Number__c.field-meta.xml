@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ERP_RMA_Number__c</fullName>
     <description>SS2-3: RMA number returned by the ERP.</description>
+    <externalId>true</externalId>
     <label>ERP RMA Number</label>
     <length>50</length>
     <required>false</required>

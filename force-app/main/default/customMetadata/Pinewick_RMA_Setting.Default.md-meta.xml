@@ -66,4 +66,12 @@
         <field>Warranty_Case_Type__c</field>
         <value xsi:type="xsd:string">Warranty Claim</value>
     </values>
+    <values>
+        <field>Status_Poll_Enabled__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ERP_Status_Path__c</field>
+        <value xsi:type="xsd:string">/rma/status</value>
+    </values>
 </CustomMetadata>
