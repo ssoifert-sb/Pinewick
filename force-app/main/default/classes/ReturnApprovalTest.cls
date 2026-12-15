@@ -171,4 +171,25 @@ private class ReturnApprovalTest {
             System.assert(allowed.isSuccess(), String.valueOf(allowed.getErrors()));
         }
     }
+
+    @IsTest
+    static void feeLineDeleteNeedsOverridePermission() {
+        ReturnOrder record = newRegisteredReturn('Not Satisfied');
+        ReturnOrderLineItem fee = new ReturnOrderLineItem(ReturnOrderId = record.Id, QuantityReturned = 1,
+                Type = 'Fee', UnitPrice = 165, TotalLineAmount = 165);
+        insert fee;
+
+        Database.DeleteResult blocked = Database.delete(fee.Id, false);
+        System.assertEquals(false, blocked.isSuccess(), 'Branch staff cannot remove the fee');
+
+        User me = new User(Id = UserInfo.getUserId());
+        System.runAs(me) {
+            insert new PermissionSetAssignment(AssigneeId = me.Id,
+                    PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = 'Pinewick_Returns_Approver'].Id);
+        }
+        System.runAs(me) {
+            Database.DeleteResult allowed = Database.delete(fee.Id, false);
+            System.assert(allowed.isSuccess(), String.valueOf(allowed.getErrors()));
+        }
+    }
 }
