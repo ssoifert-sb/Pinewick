@@ -46,4 +46,10 @@
         <default>false</default>
         <label>Fee Required</label>
     </standardValue>
+    <standardValue>
+        <fullName>Fee Required</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Fee Required (retired)</label>
+    </standardValue>
 </StandardValueSet>
