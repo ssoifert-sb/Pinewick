@@ -93,10 +93,11 @@ private class WarrantyClaimTest {
 
     @IsTest
     static void buyerStatusHidesInternalStates() {
-        System.assertEquals('Submitted', WarrantyClaimService.buyerStatus('New', false));
-        System.assertEquals('In review', WarrantyClaimService.buyerStatus('Working', false));
-        System.assertEquals('In review', WarrantyClaimService.buyerStatus('Escalated', false));
-        System.assertEquals('Closed', WarrantyClaimService.buyerStatus('Closed', true));
+        System.assertEquals('Submitted', WarrantyClaimService.buyerStatus(null, 'New', false));
+        System.assertEquals('In review', WarrantyClaimService.buyerStatus(null, 'Working', false));
+        System.assertEquals('In review', WarrantyClaimService.buyerStatus(null, 'Escalated', false));
+        System.assertEquals('Closed', WarrantyClaimService.buyerStatus(null, 'Closed', true));
+        System.assertEquals('Sent to Manufacturer', WarrantyClaimService.buyerStatus('Sent to Manufacturer', 'Working', false), 'SS2-8 progress wins');
     }
 
     @IsTest

@@ -8,7 +8,7 @@
         <apexClass>ReturnSelectionController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description>SS2-3 to SS2-7: lets storefront buyers start returns, submit warranty claims, and track return and claim status.</description>
+    <description>SS2-3 to SS2-8: lets storefront buyers start returns, submit warranty claims, and track return and claim status.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>ReturnOrder.Approval_Decision_Reason__c</field>
@@ -187,6 +187,16 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>ReturnOrder.Credit_Memo_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.Manufacturer_Submission_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.Manufacturer_Decision__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <objectPermissions>

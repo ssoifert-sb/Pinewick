@@ -44,6 +44,7 @@ public inherited sharing class WarrantyClaimService {
         @AuraEnabled public String serialNumber;
         @AuraEnabled public Datetime submitted;
         @AuraEnabled public String status;
+        @AuraEnabled public String decision;
     }
 
     /**
@@ -120,14 +121,17 @@ public inherited sharing class WarrantyClaimService {
         String serialSource = 'Buyer Entered';
         Id productId = input.productId;
         String productModel = input.productModel;
+        String manufacturer;
         if (input.fulfillmentOrderLineItemId != null) {
             for (FulfillmentOrderLineItem line : [
                     SELECT Id, Product2Id, Product2.Name, Product2.ProductCode, Product2.Serial_Prefill_Proven__c,
+                            Product2.Warranty_Manufacturer__c,
                             Shipped_Serial_Numbers__c
                     FROM FulfillmentOrderLineItem
                     WHERE Id = :input.fulfillmentOrderLineItemId
             ]) {
                 productId = productId == null ? line.Product2Id : productId;
+                manufacturer = line.Product2 == null ? null : line.Product2.Warranty_Manufacturer__c;
                 if (String.isBlank(productModel) && line.Product2 != null) {
                     productModel = line.Product2.Name + (line.Product2.ProductCode == null ? '' : ' (' + line.Product2.ProductCode + ')');
                 }
@@ -158,7 +162,15 @@ public inherited sharing class WarrantyClaimService {
         );
         if (productId != null) {
             claim.put('ProductId', productId);
+            if (manufacturer == null) {
+                for (Product2 product : [SELECT Warranty_Manufacturer__c FROM Product2 WHERE Id = :productId]) {
+                    manufacturer = product.Warranty_Manufacturer__c;
+                }
+            }
         }
+        // SS2-8: buyer-visible manufacturer progress starts at Submitted.
+        claim.Manufacturer_Submission_Status__c = 'Submitted';
+        claim.Warranty_Manufacturer__c = manufacturer;
         Id queueId = queueId(settings.Warranty_Queue__c);
         if (queueId != null) {
             claim.OwnerId = queueId;
@@ -181,7 +193,8 @@ public inherited sharing class WarrantyClaimService {
         claimType = String.isBlank(claimType) ? 'Warranty Claim' : claimType;
         List<ClaimSummary> claims = new List<ClaimSummary>();
         for (Case claim : [
-                SELECT Id, CaseNumber, Product_Model__c, Warranty_Serial_Number__c, CreatedDate, Status, IsClosed
+                SELECT Id, CaseNumber, Product_Model__c, Warranty_Serial_Number__c, CreatedDate, Status, IsClosed,
+                        Manufacturer_Submission_Status__c, Manufacturer_Decision__c
                 FROM Case
                 WHERE ContactId = :contactId AND Type = :claimType
                 ORDER BY CreatedDate DESC
@@ -193,19 +206,26 @@ public inherited sharing class WarrantyClaimService {
             summary.productModel = claim.Product_Model__c;
             summary.serialNumber = claim.Warranty_Serial_Number__c;
             summary.submitted = claim.CreatedDate;
-            summary.status = buyerStatus(claim.Status, claim.IsClosed);
+            summary.status = buyerStatus(claim.Manufacturer_Submission_Status__c, claim.Status, claim.IsClosed);
+            // The decision (Repair / Replace / Deny) is buyer-visible; staff decision notes are not.
+            summary.decision = claim.Manufacturer_Decision__c;
             claims.add(summary);
         }
         return claims;
     }
 
     /**
-     * @description Maps internal Case statuses to what the buyer sees. OPEN: final status model (align with SS2-8).
+     * @description What the buyer sees. SS2-8's manufacturer progress (Submitted / Sent to Manufacturer /
+     *              Decision Recorded) wins; older claims without it fall back to the Case status.
+     * @param manufacturerStatus Case.Manufacturer_Submission_Status__c
      * @param status Case.Status
      * @param isClosed Case.IsClosed
      * @return buyer-facing status
      */
-    public static String buyerStatus(String status, Boolean isClosed) {
+    public static String buyerStatus(String manufacturerStatus, String status, Boolean isClosed) {
+        if (String.isNotBlank(manufacturerStatus)) {
+            return manufacturerStatus;
+        }
         if (isClosed == true || status == 'Closed') {
             return 'Closed';
         }

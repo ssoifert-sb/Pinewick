@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Template CSV Manufacturer</label>
+    <protected>false</protected>
+    <values>
+        <field>Submission_Method__c</field>
+        <value xsi:type="xsd:string">CSV Email</value>
+    </values>
+    <values>
+        <field>Submission_Email__c</field>
+        <value xsi:type="xsd:string">warranty@example.com</value>
+    </values>
+    <values>
+        <field>CSV_Columns__c</field>
+        <value xsi:type="xsd:string">Claim Number=CaseNumber,Serial Number=Warranty_Serial_Number__c,Product/Model=Product_Model__c,Purchase Date=Purchase_Date__c,In-Service Date=In_Service_Date__c,Failure Description=Failure_Description__c,Customer=Account.Name,Contact=Contact.Name</value>
+    </values>
+    <values>
+        <field>Required_Fields__c</field>
+        <value xsi:type="xsd:string">Warranty_Serial_Number__c,In_Service_Date__c,Failure_Description__c</value>
+    </values>
+    <values>
+        <field>Evidence_Required__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Acknowledgement_Notes__c</field>
+        <value xsi:type="xsd:string">Template only. Copy for each of the agreed three manufacturers, set the real address and columns, then activate.</value>
+    </values>
+</CustomMetadata>

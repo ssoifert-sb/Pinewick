@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturer_Submission_Status__c</fullName>
+    <description>SS2-8: buyer-visible warranty progress.</description>
+    <label>Manufacturer Submission Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
+                <fullName>Sent to Manufacturer</fullName>
+                <default>false</default>
+                <label>Sent to Manufacturer</label>
+            </value>
+            <value>
+                <fullName>Decision Recorded</fullName>
+                <default>false</default>
+                <label>Decision Recorded</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

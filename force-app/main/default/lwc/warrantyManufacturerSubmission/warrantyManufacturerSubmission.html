@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Manufacturer submission" icon-name="standard:case">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={state}>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label slds-text-color_weak">Manufacturer</dt>
+                    <dd class="slds-item_detail">{state.manufacturer}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">Method</dt>
+                    <dd class="slds-item_detail">{state.method}</dd>
+                    <template lwc:if={isCsvEmail}>
+                        <dt class="slds-item_label slds-text-color_weak">Sends to</dt>
+                        <dd class="slds-item_detail">{state.submissionEmail}</dd>
+                    </template>
+                    <dt class="slds-item_label slds-text-color_weak">Status</dt>
+                    <dd class="slds-item_detail">{state.status}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">Evidence files</dt>
+                    <dd class="slds-item_detail">{state.evidenceCount}</dd>
+                </dl>
+                <template lwc:if={state.acknowledgementNotes}>
+                    <p class="slds-m-top_x-small slds-text-body_small">{state.acknowledgementNotes}</p>
+                </template>
+
+                <template lwc:if={isSent}>
+                    <p class="slds-m-top_small">Sent <lightning-formatted-date-time value={state.sentAt} year="numeric" month="short" day="numeric" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></p>
+                </template>
+                <template lwc:else>
+                    <template lwc:if={hasMissing}>
+                        <p class="slds-m-top_small slds-text-color_error">Missing before sending: {missingText}</p>
+                    </template>
+                    <lightning-button class="slds-m-top_small" variant="brand" label={sendLabel} onclick={handleSend} disabled={sendDisabled}></lightning-button>
+                </template>
+
+                <template lwc:if={canDecide}>
+                    <lightning-combobox class="slds-m-top_medium" label="Manufacturer decision" value={decision}
+                        options={decisionOptions} required onchange={handleDecision}></lightning-combobox>
+                    <lightning-textarea label="Decision notes (internal)" value={notes} required onchange={handleNotes}></lightning-textarea>
+                    <lightning-button class="slds-m-top_small" label="Record decision" onclick={handleRecordDecision} disabled={busy}></lightning-button>
+                </template>
+                <template lwc:if={state.decision}>
+                    <p class="slds-m-top_small"><strong>Decision:</strong> {state.decision}</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

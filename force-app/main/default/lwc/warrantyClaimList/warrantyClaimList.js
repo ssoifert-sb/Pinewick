@@ -1,5 +1,6 @@
 /**
- * SS2-6: the buyer's warranty claims with buyer-safe status (Submitted / In review / Closed).
+ * SS2-6 / SS2-8: the buyer's warranty claims with progress (Submitted / Sent to Manufacturer / Decision Recorded)
+ * and the decision (Repair / Replace / Deny). Staff decision notes are never shown.
  */
 import { LightningElement, wire } from 'lwc';
 import getMyClaims from '@salesforce/apex/WarrantyClaimController.getMyClaims';

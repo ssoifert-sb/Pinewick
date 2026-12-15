@@ -229,3 +229,42 @@ returnRequestStatus (LWR) shows the timeline, the RMA number, and the credit mem
 - **Out-of-order events:** the newest event time wins, and the status never moves backward. Confirm with Pinewick.
 - **ERP contracts:** the status-query contract and nightly-file schema. Codes and payload live only in `ReturnLifecycle` / `ErpReturnStatusClient`.
 - **Legacy `Status__c` (New/Sent/Closed):** the TAC names it, but it doesn't exist in the org, so there's nothing to preserve.
+
+## SS2-8 Prepare and track manufacturer warranty submissions
+
+Builds on SS2-6's warranty Case. Staff work from the `warrantyManufacturerSubmission` component on the Case record page.
+
+```
+SS2-6 intake → Case.Manufacturer_Submission_Status__c = Submitted, Warranty_Manufacturer__c from Product2
+Staff tool (Case page):
+  ├─ manufacturer config (Warranty_Manufacturer__mdt): CSV Email (agreed three) or Staff Managed (all others; also any unknown/inactive)
+  ├─ "Missing before sending": configured required fields, evidence file, submission email
+  ├─ Send → CSV built from the configured Case field paths, saved on the claim as a file
+  │         CSV Email: emailed with every claim file (buyer evidence) attached
+  │         Staff Managed: staff submit outside Salesforce; this only records it
+  │       → Sent to Manufacturer + Sent_To_Manufacturer_At__c
+  └─ Record decision: Repair / Replace / Deny + internal notes → Decision Recorded
+Buyer (warrantyClaimList): Submitted → Sent to Manufacturer → Decision Recorded, plus the decision (never the notes)
+```
+
+No manufacturer portal integrations.
+
+### Metadata
+- **Case fields:** `Manufacturer_Submission_Status__c`, `Manufacturer_Decision__c`, `Manufacturer_Decision_Notes__c`, `Warranty_Manufacturer__c`, `Sent_To_Manufacturer_At__c`, `Manufacturer_Decision_At__c`
+- **Product2:** `Warranty_Manufacturer__c`
+- **Validation rules:** `Manufacturer_Decision_Complete` (a decision needs its value and notes) and `Manufacturer_Decision_After_Sent`.
+- **Custom metadata type `Warranty_Manufacturer__mdt`:** Submission Method, Submission Email, CSV Columns (`Header=Field.Path` list), Required Fields, Evidence Required, Active, Acknowledgement Notes. Ships with one inactive `Template_CSV` record.
+- **Apex:** `WarrantySubmissionService`, `WarrantySubmissionController`, `WarrantySubmissionTest`. `WarrantyClaimService` now sets Submitted and the manufacturer at intake, and the buyer status uses manufacturer progress.
+- **LWC:** `warrantyManufacturerSubmission` (staff, Case record page). `warrantyClaimList` now shows the decision.
+- **Access:**
+  - `Pinewick_Warranty_Specialist` (new): for warranty staff.
+  - Buyer permission set: read access to status and decision.
+
+### Setup
+1. Copy `Template_CSV` once for each of the agreed three manufacturers: set the address, columns, required fields and evidence rule, then activate it.
+2. Set `Product2.Warranty_Manufacturer__c` to the matching record's DeveloperName.
+3. Add `warrantyManufacturerSubmission` to the warranty Case page and assign `Pinewick_Warranty_Specialist`.
+
+### Open
+- **The three CSV/email manufacturers:** which ones, and their exact columns, evidence, addresses and acknowledgement steps.
+- **Buyer status while a decision is pending:** currently "Sent to Manufacturer".
