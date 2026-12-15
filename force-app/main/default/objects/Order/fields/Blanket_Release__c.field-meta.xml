@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Blanket_Release__c</fullName>
+    <description>SS2-5: order is a blanket-order release, so lines get the 90-day return window. Order Management copies Order fields to OrderSummary fields with the same name.</description>
+    <defaultValue>false</defaultValue>
+    <label>Blanket Release</label>
+    <type>Checkbox</type>
+</CustomField>

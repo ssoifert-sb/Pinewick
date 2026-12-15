@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Return Line Selector</masterLabel>
+    <description>SS2-5: select eligible shipped lines, quantities, reasons and condition for a return.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="orderSummaryId" type="String" label="Order Summary Id" role="inputOnly" required="true"/>
+            <property name="selectionJson" type="String" label="Selection JSON" role="outputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

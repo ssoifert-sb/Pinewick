@@ -107,3 +107,46 @@ After **Register RMA Submission** (when it returns no error), call **Evaluate Re
 
 ### Still open
 - **Gabe's user:** no such user exists in the dev org. Routing uses the `Return_Approvers` queue, so no username is hard-coded.
+
+## SS2-5 Start a return from order history
+
+The buyer picks shipped lines, quantities and reasons in the LWR store, in the `returnLineSelector` screen of `RMA_Return`. Standard Commerce order history provides the order context and stays as it is.
+
+```
+RMA_Return
+  1. returnLineSelector (screen)        → selectionJson
+  2. Validate Return Selection          → server re-checks; parallel collections:
+                                          orderItemSummaryIds, fulfillmentOrderLineItemIds, quantities, reasons, conditions
+  3. Check RMA Submission (SS2-3)       → duplicate guard
+  4. createReturnOrder (standard OMS)   → one ReturnOrderLineItemInput per selected line
+  5. Stamp Return Line Details          → ReturnOrderLineItem.Fulfillment_Order_Line_Item__c + Return_Condition__c
+  6. Register RMA Submission (SS2-3) → Evaluate Return Approval (SS2-4)
+```
+
+### Rules (`ReturnEligibilityRules`, applied per shipped line)
+- **Return window:** counted from `FulfillmentOrderLineItem.Ship_Date__c`. It's 30 days, or 90 days when `OrderSummary.Blanket_Release__c` is set; both values live in the settings record. A line with no ship date isn't returnable yet.
+- **Never returnable:** `Product2.Return_Category__c` CTL, Hose and SPO lines are shown grayed out with the reason, so the buyer never reaches a fee screen for them.
+- **Condition-dependent:** Safety Gear asks for its condition and can't be returned once opened (or used). Power Tool asks too and can't be returned once used.
+- **Hazmat, not excluded:** CHM is returnable and is treated as Hazmat, so SS2-3 routes it to home-branch drop-off.
+- **Quantity cap:** shipped on this line, minus open (not canceled) returns already linked to it, and never more than `OrderItemSummary.QuantityAvailableToReturn`. Partial returns are allowed.
+- **Reasons:** Wrong Item Shipped (`Wrong Item`), Damaged in Transit (`Damaged`) and Fee Required (`FEE_REQUIRED`) only. Defective products get a warranty-claim link (`Warranty_Claim_URL__c`) instead of a reason.
+
+### Metadata
+- **Fields:**
+  - FulfillmentOrderLineItem: `Ship_Date__c`, `ERP_Line_Number__c`
+  - ReturnOrderLineItem: `Fulfillment_Order_Line_Item__c`, `Return_Condition__c`
+  - Product2: `Return_Category__c`
+  - Order and OrderSummary: `Blanket_Release__c`
+- **Settings:** `Standard_Window_Days__c` (30), `Blanket_Window_Days__c` (90), `Warranty_Claim_URL__c`
+- **Apex:** `ReturnEligibilityRules`, `ReturnEligibilityService`, `ReturnSelectionController`, `ReturnSelectionValidateAction`, `ReturnLineDetailsStampAction`, `ReturnEligibilityTest`. `RmaReturnMethodService` now treats CHM as Hazmat.
+- **LWC:** `returnLineSelector` (flow screen)
+- **Access:** the buyer permission set gets read access to the new fields.
+
+### Depends on / open
+- **SS2-2 (not built yet):** owns the Fee Required 15% line fee, `Account.Restocking_Fee_Pct__c` and the fee preview. This screen only records the reason.
+- **Ship date and ERP line number:** need the ERP shipment event to populate `Ship_Date__c` / `ERP_Line_Number__c`. Which event is authoritative is still open.
+- **Blanket releases:** need `Order.Blanket_Release__c` set at order intake; Order Management copies it to the OrderSummary.
+- **Product categories:** need `Return_Category__c` populated on the catalog. Which current catalog values identify hose, safety gear and power tools is still open.
+- **Warranty link:** `/contactsupport` stands in until SS2-6 delivers warranty intake.
+- **Same order line on two shipments:** this produces two `createReturnOrder` inputs for the same OrderItemSummary. Confirm OMS accepts that in the validation run.
+- **Not covered by tests:** an integration test over real OrderSummary / FulfillmentOrder data needs `SeeAllData` or OMS test data and isn't included yet. The rules themselves are fully unit-tested.

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>SS2-3/SS2-4: lets storefront buyers see their return's RMA and approval status.</description>
+    <classAccesses>
+        <apexClass>ReturnSelectionController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>SS2-3/SS2-4/SS2-5: lets storefront buyers start returns and see their RMA and approval status.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>ReturnOrder.Approval_Decision_Reason__c</field>
@@ -94,6 +98,31 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Product2.Hazmat__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>FulfillmentOrderLineItem.Ship_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>ReturnOrderLineItem.Return_Condition__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>ReturnOrderLineItem.Fulfillment_Order_Line_Item__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Product2.Return_Category__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>OrderSummary.Blanket_Release__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <objectPermissions>

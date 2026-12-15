@@ -42,4 +42,16 @@
         <field>Fee_Required_Reason__c</field>
         <value xsi:type="xsd:string">FEE_REQUIRED</value>
     </values>
+    <values>
+        <field>Standard_Window_Days__c</field>
+        <value xsi:type="xsd:double">30</value>
+    </values>
+    <values>
+        <field>Blanket_Window_Days__c</field>
+        <value xsi:type="xsd:double">90</value>
+    </values>
+    <values>
+        <field>Warranty_Claim_URL__c</field>
+        <value xsi:type="xsd:string">/contactsupport</value>
+    </values>
 </CustomMetadata>
