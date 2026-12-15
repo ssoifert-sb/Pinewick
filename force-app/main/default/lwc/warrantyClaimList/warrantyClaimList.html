@@ -1,0 +1,22 @@
+<template>
+    <article class="slds-card slds-p-around_medium">
+        <h2 class="slds-text-heading_medium">My warranty claims</h2>
+        <template lwc:if={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+        <template lwc:elseif={hasClaims}>
+            <ul class="slds-has-dividers_bottom-space slds-m-top_small">
+                <template for:each={claims} for:item="claim">
+                    <li key={claim.caseId} class="slds-item">
+                        <p><strong>Claim {claim.caseNumber}</strong> · {claim.status}</p>
+                        <p class="slds-text-body_small">{claim.productModel} · Serial {claim.serialNumber} · Submitted
+                            <lightning-formatted-date-time value={claim.submitted}></lightning-formatted-date-time></p>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:else>
+            <p class="slds-m-top_small">You haven't submitted any warranty claims.</p>
+        </template>
+    </article>
+</template>

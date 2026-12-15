@@ -150,3 +150,44 @@ RMA_Return
 - **Warranty link:** `/contactsupport` stands in until SS2-6 delivers warranty intake.
 - **Same order line on two shipments:** this produces two `createReturnOrder` inputs for the same OrderItemSummary. Confirm OMS accepts that in the validation run.
 - **Not covered by tests:** an integration test over real OrderSummary / FulfillmentOrder data needs `SeeAllData` or OMS test data and isn't included yet. The rules themselves are fully unit-tested.
+
+## SS2-6 Submit a warranty claim from the storefront
+
+The buyer opens `/warranty-claim`, either from SS2-5's "Product defective?" link, which preloads the order, or directly.
+
+```
+warrantyClaimForm (LWR page)
+  ├─ order context: shipped products from the order (WarrantyClaimController.getClaimContext)
+  ├─ serial: offered from the shipment ONLY if
+  │     Pinewick_RMA_Setting__mdt.Serial_Prefill_Enabled__c AND Product2.Serial_Prefill_Proven__c
+  │     AND FulfillmentOrderLineItem.Shipped_Serial_Numbers__c has values
+  │   otherwise (or "Enter a different serial") the buyer types it
+  ├─ required: product/model, serial number, in-service date, issue description
+  ├─ submit → Case (Type "Warranty Claim", Origin Web) in the "Warranty Claims" queue → confirmation + claim number
+  └─ photos/evidence → lightning-file-upload onto the Case as Salesforce Files
+warrantyClaimList (LWR page): the buyer's claims with buyer-safe status (Submitted / In review / Closed)
+```
+
+### Metadata
+- **Case fields:** `Warranty_Serial_Number__c`, `Purchase_Date__c`, `In_Service_Date__c`, `Failure_Description__c`, `Product_Model__c`, `Order_Summary__c`, `Fulfillment_Order_Line_Item__c`, `Serial_Source__c`. The standard `ProductId` is also set.
+- **Other fields:** `FulfillmentOrderLineItem.Shipped_Serial_Numbers__c`, `Product2.Serial_Prefill_Proven__c`
+- **Picklist value:** "Warranty Claim" added to the `CaseType` standard value set, keeping the five existing values.
+- **Validation rules:** `Warranty_Claim_Required_Fields` (serial and in-service date required for every channel) and `Warranty_Claim_Date_Order`.
+- **Queue:** `Warranty_Claims` (Case).
+- **Settings:** `Serial_Prefill_Enabled__c` (off), `Warranty_Queue__c`, `Warranty_Case_Type__c`. `Warranty_Claim_URL__c` is now `/warranty-claim`.
+- **Apex:** `WarrantyClaimService`, `WarrantyClaimController`, `WarrantyClaimTest`
+- **LWC:** `warrantyClaimForm`, `warrantyClaimList`. `returnLineSelector` now links to the form with the order.
+- **Access:** the buyer permission set gets the new Case fields.
+
+### Setup
+1. Create the LWR pages `/warranty-claim` (warrantyClaimForm) and "My warranty claims" (warrantyClaimList).
+2. Add members to the Warranty Claims queue.
+3. Give buyers read access to their own Cases (a sharing set on Contact), so they can upload evidence and see status.
+4. Turn on `Serial_Prefill_Enabled__c` and `Serial_Prefill_Proven__c` per product only after the ERP serial feed is proven.
+
+### Open
+- Warranty period, proof-of-purchase and product eligibility rules. No eligibility is enforced yet beyond the required fields and dates.
+- Which outcomes require a physical return.
+- The final buyer status model and warranty-team routing (align with SS2-8 / PIN-6).
+- Whether `lightning-file-upload` works on the Pinewick LWR site for buyer users, and the evidence size limits.
+- The ERP shipment-serial integration that populates `Shipped_Serial_Numbers__c`.

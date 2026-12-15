@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Serial_Prefill_Proven__c</fullName>
+    <description>SS2-6: the shipment-to-order serial integration has been proven for this product, so its shipped serials may be offered on warranty claims.</description>
+    <defaultValue>false</defaultValue>
+    <label>Serial Prefill Proven</label>
+    <type>Checkbox</type>
+</CustomField>

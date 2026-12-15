@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Serial_Prefill_Enabled__c</fullName>
+    <description>SS2-6: master switch for offering shipped serials on warranty claims. Leave off until the ERP serial feed is proven.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Serial Prefill Enabled</label>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

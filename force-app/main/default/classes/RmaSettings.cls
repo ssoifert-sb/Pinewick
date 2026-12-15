@@ -34,7 +34,10 @@ public inherited sharing class RmaSettings {
                         Fee_Required_Reason__c = 'FEE_REQUIRED',
                         Standard_Window_Days__c = 30,
                         Blanket_Window_Days__c = 90,
-                        Warranty_Claim_URL__c = '/contactsupport'
+                        Warranty_Claim_URL__c = '/warranty-claim',
+                        Serial_Prefill_Enabled__c = false,
+                        Warranty_Queue__c = 'Warranty_Claims',
+                        Warranty_Case_Type__c = 'Warranty Claim'
                 );
             }
         }

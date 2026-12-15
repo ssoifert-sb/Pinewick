@@ -1,0 +1,57 @@
+<template>
+    <article class="slds-card slds-p-around_medium">
+        <template lwc:if={result}>
+            <h2 class="slds-text-heading_medium">Claim {result.caseNumber} submitted</h2>
+            <p class="slds-m-top_small">Thanks. Our warranty team will review it, and you can follow its progress under My warranty claims.</p>
+            <div class="slds-m-top_medium">
+                <lightning-file-upload label="Add photos or other evidence" name="evidence" record-id={result.caseId}
+                    accept={acceptedFormats} multiple onuploadfinished={handleUploadFinished}></lightning-file-upload>
+                <template lwc:if={hasUploads}>
+                    <p class="slds-m-top_x-small">{uploadedCount} file(s) attached to your claim.</p>
+                </template>
+            </div>
+        </template>
+        <template lwc:else>
+            <h2 class="slds-text-heading_medium">Submit a warranty claim</h2>
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error slds-m-top_small">{error}</p>
+            </template>
+
+            <template lwc:if={hasLines}>
+                <lightning-combobox class="slds-m-top_small" label="Product from this order" value={selectedLineId}
+                    options={lineOptions} onchange={handleLine}></lightning-combobox>
+            </template>
+            <lightning-input class="slds-m-top_small" label="Product / model" name="productModel" value={productModel}
+                required onchange={handleChange}></lightning-input>
+
+            <template lwc:if={serialOptions}>
+                <lightning-combobox class="slds-m-top_small" label="Serial number (from your shipment)" value={serialChoice}
+                    options={serialOptions} required onchange={handleSerialChoice}></lightning-combobox>
+            </template>
+            <template lwc:if={showSerialInput}>
+                <lightning-input class="slds-m-top_small" label="Serial number" name="serialNumber" value={serialNumber}
+                    max-length="100" required onchange={handleChange}></lightning-input>
+            </template>
+
+            <div class="slds-grid slds-gutters slds-m-top_small">
+                <div class="slds-col">
+                    <lightning-input type="date" label="Purchase date" name="purchaseDate" value={purchaseDate}
+                        onchange={handleChange}></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="date" label="In-service date" name="inServiceDate" value={inServiceDate}
+                        required onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <lightning-textarea class="slds-m-top_small" label="What's wrong?" name="failureDescription"
+                value={failureDescription} required onchange={handleChange}></lightning-textarea>
+            <p class="slds-text-body_small slds-m-top_x-small">You can add photos and other evidence right after you submit.</p>
+
+            <lightning-button class="slds-m-top_medium" variant="brand" label="Submit claim" onclick={handleSubmit}
+                disabled={submitDisabled}></lightning-button>
+        </template>
+    </article>
+</template>

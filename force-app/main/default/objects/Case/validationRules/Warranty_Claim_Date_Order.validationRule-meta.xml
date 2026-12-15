@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Claim_Date_Order</fullName>
+    <active>true</active>
+    <description>SS2-6: the in-service date can't be before the purchase date.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Type, &quot;Warranty Claim&quot;), NOT(ISBLANK(Purchase_Date__c)), NOT(ISBLANK(In_Service_Date__c)), In_Service_Date__c &lt; Purchase_Date__c)</errorConditionFormula>
+    <errorDisplayField>In_Service_Date__c</errorDisplayField>
+    <errorMessage>The in-service date can't be before the purchase date.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Claim_Required_Fields</fullName>
+    <active>true</active>
+    <description>SS2-6: every warranty claim needs a serial number and in-service date, whatever channel creates it.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Type, &quot;Warranty Claim&quot;), OR(ISBLANK(Warranty_Serial_Number__c), ISBLANK(In_Service_Date__c)))</errorConditionFormula>
+    <errorMessage>A warranty claim needs a serial number and an in-service date.</errorMessage>
+</ValidationRule>

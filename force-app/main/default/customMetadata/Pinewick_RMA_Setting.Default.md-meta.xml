@@ -52,6 +52,18 @@
     </values>
     <values>
         <field>Warranty_Claim_URL__c</field>
-        <value xsi:type="xsd:string">/contactsupport</value>
+        <value xsi:type="xsd:string">/warranty-claim</value>
+    </values>
+    <values>
+        <field>Serial_Prefill_Enabled__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Warranty_Queue__c</field>
+        <value xsi:type="xsd:string">Warranty_Claims</value>
+    </values>
+    <values>
+        <field>Warranty_Case_Type__c</field>
+        <value xsi:type="xsd:string">Warranty Claim</value>
     </values>
 </CustomMetadata>

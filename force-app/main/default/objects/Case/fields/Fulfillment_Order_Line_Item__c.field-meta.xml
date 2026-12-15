@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fulfillment_Order_Line_Item__c</fullName>
+    <description>SS2-6: shipped line the claimed product came from (branch context and serial source).</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Shipped Line</label>
+    <referenceTo>FulfillmentOrderLineItem</referenceTo>
+    <relationshipLabel>Warranty Claims</relationshipLabel>
+    <relationshipName>Warranty_Claims</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

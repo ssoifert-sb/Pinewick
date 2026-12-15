@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Date__c</fullName>
+    <description>SS2-6: when the product was bought (defaults to the order date).</description>
+    <label>Purchase Date</label>
+    <required>false</required>
+    <type>Date</type>
+</CustomField>
