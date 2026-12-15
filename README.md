@@ -94,7 +94,7 @@ RMA_Return: … Register RMA Submission → Evaluate Return Approval
 ### Setup after deploy
 1. Create or confirm Gabe's user. Add him to the `Return Approvers` queue and assign `Pinewick_Returns_Approver`. Do not assign it to branch staff.
 2. Assign `Pinewick_Returns_Buyer` to storefront buyers and add `returnRequestStatus` to the LWR return detail page.
-3. Add API value `FEE_REQUIRED` (label "Fee Required", per SS2-2/SS2-5) to `ReturnOrderLineItem.ReasonForReturn` (confirmed 12-15; staged through S1, and its standard value set goes into source once S1 confirms the set's name).
+3. Add API value `FEE_REQUIRED` (label "Fee Required", per SS2-2/SS2-5) to `ReturnOrderLineItem.ReasonForReturn` (in source: `standardValueSets/ReturnOrderLineItemReasonForReturn`, which keeps the eight existing values and their Damaged default).
 
 ### RMA_Return wiring (addition to SS2-3's)
 After **Register RMA Submission** (when it returns no error), call **Evaluate Return Approval** with the ReturnOrder Id. Show "Waiting for approval" plus the reason when `Requires Approval` is true, otherwise "Requested".
