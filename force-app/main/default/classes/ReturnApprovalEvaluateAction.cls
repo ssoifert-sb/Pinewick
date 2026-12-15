@@ -26,7 +26,13 @@ public with sharing class ReturnApprovalEvaluateAction {
      */
     @InvocableMethod(Label='Evaluate Return Approval' Description='Routes returns over the approval threshold or with a Fee Required reason to the returns approver, and approves the rest.' Category='Pinewick Returns')
     public static List<ReturnApprovalEvaluateActionResponse> execute(List<Id> returnOrderIds) {
-        Map<Id, ReturnApprovalService.Evaluation> evaluations = ReturnApprovalService.evaluate(new Set<Id>(returnOrderIds));
+        Map<Id, ReturnApprovalService.Evaluation> evaluations;
+        ReturnApprovalFieldGuard.beginEvaluationWrite();
+        try {
+            evaluations = ReturnApprovalService.evaluate(new Set<Id>(returnOrderIds));
+        } finally {
+            ReturnApprovalFieldGuard.endEvaluationWrite();
+        }
         List<ReturnApprovalEvaluateActionResponse> responses = new List<ReturnApprovalEvaluateActionResponse>();
         for (Id returnOrderId : returnOrderIds) {
             ReturnApprovalService.Evaluation evaluation = evaluations.get(returnOrderId);
