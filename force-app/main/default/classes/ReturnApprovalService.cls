@@ -203,6 +203,6 @@ public without sharing class ReturnApprovalService {
 
     private static String feeRequiredReason() {
         String configured = RmaSettings.get().Fee_Required_Reason__c;
-        return String.isBlank(configured) ? 'Fee Required' : configured;
+        return String.isBlank(configured) ? 'FEE_REQUIRED' : configured;
     }
 }
