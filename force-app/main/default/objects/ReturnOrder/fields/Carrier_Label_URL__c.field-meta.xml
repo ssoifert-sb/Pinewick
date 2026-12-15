@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carrier_Label_URL__c</fullName>
+    <description>SS2-3: carrier label returned by the carrier integration.</description>
+    <label>Carrier Label URL</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>
