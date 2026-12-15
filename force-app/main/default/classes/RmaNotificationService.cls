@@ -30,16 +30,19 @@ public without sharing class RmaNotificationService {
                 buyer.setWhatId(record.Id);
                 buyer.setSaveAsActivity(true);
                 buyer.setSubject('Your return is approved: RMA ' + record.ERP_RMA_Number__c);
-                buyer.setPlainTextBody(buyerBody(record, isDropoff, itemList, dropoffBy));
+                buyer.setPlainTextBody(buyerBody(record, isDropoff, itemList,
+                        record.Expected_Dropoff_Date__c != null ? record.Expected_Dropoff_Date__c : dropoffBy));
                 emails.add(buyer);
             }
 
+            // SS2-9: a buyer-selected drop-off date wins over the policy window.
+            Date expectedBy = record.Expected_Dropoff_Date__c != null ? record.Expected_Dropoff_Date__c : dropoffBy;
             if (isDropoff) {
                 String branchName = record.Dropoff_Location__r == null ? '' : record.Dropoff_Location__r.Name;
                 String branchBody = 'A customer will drop off a Hazmat return at ' + branchName + '.\n\n'
                         + 'RMA: ' + record.ERP_RMA_Number__c + '\n'
                         + 'Return order: ' + record.ReturnOrderNumber + '\n'
-                        + 'Expected by: ' + dropoffBy.format() + '\n\n'
+                        + 'Expected by: ' + expectedBy.format() + '\n\n'
                         + 'Items:\n' + itemList;
                 if (record.Dropoff_Location__r != null && String.isNotBlank(record.Dropoff_Location__r.Email)) {
                     Messaging.SingleEmailMessage branch = new Messaging.SingleEmailMessage();
@@ -55,7 +58,11 @@ public without sharing class RmaNotificationService {
                         Description = branchBody,
                         AccountId = record.AccountId,
                         ContactId = record.ContactId,
-                        Origin = 'Web'
+                        Origin = 'Web',
+                        // SS2-9: typed and linked so the operations workspace and branch queue can find it.
+                        Type = 'Branch Drop-off',
+                        Return_Order__c = record.Id,
+                        Branch_Location__c = record.Dropoff_Location__c
                 );
                 if (queueId != null) {
                     queueEntry.OwnerId = queueId;

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Returns_No_Receipt_10_Days</fullName>
+    <columns>ReturnOrderNumber</columns>
+    <columns>Branch_Name__c</columns>
+    <columns>Age_Days__c</columns>
+    <columns>Return_Receipt_Status__c</columns>
+    <columns>ERP_RMA_Number__c</columns>
+    <columns>Approval_Status__c</columns>
+    <columns>Return_Method__c</columns>
+    <columns>RMA_Issued_At__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>No_Receipt_Over_10_Days__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Returns: No Receipt After 10 Days</label>
+</ListView>

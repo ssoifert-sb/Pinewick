@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Receipt_Over_10_Days__c</fullName>
+    <description>SS2-9: RMA issued more than 10 days ago and nothing received yet. OPEN: confirm the clock starts at RMA issue.</description>
+    <formula>AND(
+    OR(ISPICKVAL(Return_Receipt_Status__c, &quot;RMA Issued&quot;), ISPICKVAL(Return_Receipt_Status__c, &quot;In Transit&quot;)),
+    NOT(ISPICKVAL(Status, &quot;Canceled&quot;)),
+    NOT(ISPICKVAL(Status, &quot;Closed&quot;)),
+    NOW() - BLANKVALUE(RMA_Issued_At__c, CreatedDate) &gt; 10
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>No Receipt Over 10 Days</label>
+    <type>Checkbox</type>
+</CustomField>

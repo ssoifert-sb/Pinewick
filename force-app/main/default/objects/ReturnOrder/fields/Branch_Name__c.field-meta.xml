@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Branch_Name__c</fullName>
+    <description>SS2-9: the drop-off branch, else the buyer account home branch.</description>
+    <formula>IF(NOT(ISBLANK(Dropoff_Location__c)), Dropoff_Location__r.Name, Account.Home_Branch__r.Name)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Branch</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -31,4 +31,9 @@
         <default>false</default>
         <label>Warranty Claim</label>
     </standardValue>
+    <standardValue>
+        <fullName>Branch Drop-off</fullName>
+        <default>false</default>
+        <label>Branch Drop-off</label>
+    </standardValue>
 </StandardValueSet>
