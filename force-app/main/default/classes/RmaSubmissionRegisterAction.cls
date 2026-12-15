@@ -18,6 +18,8 @@ public with sharing class RmaSubmissionRegisterAction {
         public String submissionKey;
         @InvocableVariable(Label='Drop-off Location Id (String)' Description='Buyer-selected home branch. Defaults to Account.Home_Branch__c for Hazmat returns.')
         public String dropoffLocationId;
+        @InvocableVariable(Label='Expected Drop-off Date (Date)' Description='SS2-9: buyer-selected Hazmat drop-off date, today or within the drop-off window')
+        public Date expectedDropoffDate;
     }
 
     /**
@@ -57,6 +59,16 @@ public with sharing class RmaSubmissionRegisterAction {
 
             ReturnOrder record = returnOrders.get(request.returnOrderId);
             RmaReturnMethodService.Decision decision = RmaReturnMethodService.decide(record, request.dropoffLocationId);
+            Date expectedDropoff = null;
+            if (decision.errorMessage == null && decision.returnMethod == RmaConstants.METHOD_BRANCH
+                    && request.expectedDropoffDate != null) {
+                Date latest = Date.today().addDays(RmaSettings.dropoffWindowDays() * 2);
+                if (request.expectedDropoffDate < Date.today() || request.expectedDropoffDate > latest) {
+                    decision.errorMessage = 'Choose a drop-off date between today and ' + latest.format() + '.';
+                } else {
+                    expectedDropoff = request.expectedDropoffDate;
+                }
+            }
             response.returnMethod = decision.returnMethod;
             response.errorMessage = decision.errorMessage;
 
@@ -65,6 +77,7 @@ public with sharing class RmaSubmissionRegisterAction {
                     Submission_Key__c = request.submissionKey,
                     Return_Method__c = decision.returnMethod,
                     Dropoff_Location__c = decision.dropoffLocationId,
+                    Expected_Dropoff_Date__c = expectedDropoff,
                     RMA_Submission_Status__c = decision.errorMessage == null ? RmaConstants.STATUS_REQUESTED : RmaConstants.STATUS_FAILED,
                     RMA_Submission_Error__c = decision.errorMessage
             );

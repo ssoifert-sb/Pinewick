@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_Order__c</fullName>
+    <description>SS2-9: the return a branch drop-off Case is for.</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Return Order</label>
+    <referenceTo>ReturnOrder</referenceTo>
+    <relationshipLabel>Branch Drop-off Cases</relationshipLabel>
+    <relationshipName>Branch_Dropoff_Cases</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

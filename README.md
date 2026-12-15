@@ -268,3 +268,37 @@ No manufacturer portal integrations.
 ### Open
 - **The three CSV/email manufacturers:** which ones, and their exact columns, evidence, addresses and acknowledgement steps.
 - **Buyer status while a decision is pending:** currently "Sent to Manufacturer".
+
+## SS2-9 Manage open returns and warranty claims
+
+One staff workspace: the **Returns and Warranty** Lightning app page (`flexipages/Returns_Warranty_Workspace`, tab `Returns_Warranty_Workspace`). It's built from standard list components only, with no custom dashboard or reporting.
+
+| Card | List view | Shows |
+|---|---|---|
+| Open Returns by Branch | `ReturnOrder.Open_Returns_By_Branch` | every open return with Branch, Age, lifecycle status, RMA, approval |
+| Returns: No Receipt After 10 Days | `ReturnOrder.Returns_No_Receipt_10_Days` | `No_Receipt_Over_10_Days__c`: RMA issued more than 10 days ago and not yet received |
+| Returns Awaiting Approval | `ReturnOrder.Returns_Awaiting_Approval` | SS2-4 approvals pending (over $2,000, or Fee Required) with order total and reason |
+| Open Warranty Claims | `Case.Open_Warranty_Claims` | warranty Cases with branch, age, manufacturer progress |
+| Branch Drop-offs Expected | `Case.Branch_Dropoff_Expected` | Hazmat drop-off Cases; also `Case.Branch_Dropoff_Queue` for the queue itself |
+
+Returns (ReturnOrder) and warranty claims (Case) stay separate records with their own lifecycles. Branch and age come from formula fields on both.
+
+### Hazmat drop-off (AC3)
+This builds on SS2-3:
+- **Home branch only:** the buyer drops off at their home branch; any-branch drop-off is rejected.
+- **Branch email:** the branch gets items, quantities and the expected arrival. The arrival date is the buyer-selected date (new Register input `Expected Drop-off Date`) or, if none, the policy window.
+- **Queue Case:** the Case in the Branch Drop-off Returns queue is now `Type = Branch Drop-off` and linked to its return (`Return_Order__c`) and branch (`Branch_Location__c`).
+
+### Metadata
+- **ReturnOrder fields:** `RMA_Issued_At__c` (set when the RMA is issued), `Expected_Dropoff_Date__c`, plus formulas `Branch_Name__c`, `Age_Days__c`, `No_Receipt_Over_10_Days__c`.
+- **Case fields:** `Return_Order__c`, `Branch_Location__c`, plus formulas `Branch_Name__c`, `Age_Days__c`.
+- **Picklist value:** "Branch Drop-off" added to the CaseType value set.
+- **List views:** 6 (above). Also the app page and its tab.
+- **Access:** `Pinewick_Returns_Operations` (new) gives tab and field read access. It doesn't include approval or fee override; those stay in `Pinewick_Returns_Approver`.
+- **Tests:** `OperationsWorkspaceTest`
+
+### Open
+- **The 10-day clock:** it currently starts at RMA issue (`RMA_Issued_At__c`, falling back to the creation date). Who owns follow-up and escalation is also still open.
+- **Closing a drop-off:** currently, branch staff close the drop-off Case once the items arrive. Confirm that, and whether closing should also mark the return Received.
+- **Flow input:** the buyer drop-off date picker in `RMA_Return`. The flow passes `Expected Drop-off Date` to Register.
+- **To check in validation:** the ReturnOrder list view column names, and the app page template / `filterListCard` properties.

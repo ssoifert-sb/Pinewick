@@ -32,6 +32,10 @@ public without sharing class ReturnLifecycleService {
             if (String.isNotBlank(record.ERP_RMA_Number__c)
                     && ReturnLifecycle.rank(current) < ReturnLifecycle.rank(ReturnLifecycle.RMA_ISSUED)) {
                 record.Return_Receipt_Status__c = ReturnLifecycle.RMA_ISSUED;
+                // SS2-9: starts the 10-day no-receipt clock.
+                if (record.RMA_Issued_At__c == null) {
+                    record.RMA_Issued_At__c = Datetime.now();
+                }
             } else if (current == null && record.RMA_Submission_Status__c != null) {
                 record.Return_Receipt_Status__c = ReturnLifecycle.REQUESTED;
             }

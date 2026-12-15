@@ -27,7 +27,7 @@ public inherited sharing class RmaReturnMethodService {
                         OrderId, Order.OrderNumber, OrderSummaryId, OrderSummary.OrderNumber,
                         Submission_Key__c, RMA_Submission_Status__c, ERP_RMA_Number__c, Return_Method__c,
                         Dropoff_Location__c, Dropoff_Location__r.Name, Dropoff_Location__r.Email,
-                        RMA_Instructions_Sent__c,
+                        RMA_Instructions_Sent__c, Expected_Dropoff_Date__c,
                         (SELECT Id, Product2Id, Product2.Name, Product2.ProductCode, Product2.Hazmat__c, Product2.Return_Category__c,
                                 QuantityReturned, ReasonForReturn, OrderItemId, OrderItem.OrderItemNumber,
                                 OrderItemSummaryId, Type

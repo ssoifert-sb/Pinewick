@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Returns_Awaiting_Approval</fullName>
+    <columns>ReturnOrderNumber</columns>
+    <columns>Branch_Name__c</columns>
+    <columns>Age_Days__c</columns>
+    <columns>Order_Total_For_Approval__c</columns>
+    <columns>Approval_Trigger_Reason__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Approval_Status__c</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <label>Returns Awaiting Approval</label>
+</ListView>

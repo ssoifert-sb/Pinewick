@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Branch_Location__c</fullName>
+    <description>SS2-9: the branch handling this Case (drop-off branch).</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Branch Location</label>
+    <referenceTo>Location</referenceTo>
+    <relationshipLabel>Branch Cases</relationshipLabel>
+    <relationshipName>Branch_Cases</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
