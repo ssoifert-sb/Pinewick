@@ -64,3 +64,46 @@ registered by RMA_Return (RMA status Requested) are sent to the ERP.
 - How SS2-4 marks approval → `Submit_On_Status__c` setting (default `Approved`, a standard
   ReturnOrder.Status value).
 - Mixed Hazmat + non-Hazmat returns are routed entirely to branch drop-off. Confirm with Pinewick.
+
+## SS2-4 Approve high-value returns and fee exceptions
+
+Builds on SS2-3 and shares its ReturnOrder lifecycle. There is no separate request record.
+
+```
+RMA_Return: … Register RMA Submission → Evaluate Return Approval
+  ├─ full order total (OrderSummary.GrandTotalAmount) ≤ $2,000 and no "Fee Required" reason
+  │     → Status = Approved → SS2-3 requests the RMA
+  └─ total > $2,000, or any line with reason "Fee Required"
+        → Requires_Approval__c, Approval_Status__c = Pending, submitted to approval process "Return_Approval"
+           → work item in the "Return Approvers" queue (Gabe)
+              ├─ Approve + comment → Approval_Status__c = Approved, Status = Approved → SS2-3 requests the RMA
+              └─ Reject + comment  → Approval_Status__c = Rejected, Status = Canceled
+           The comment is required for both decisions (ReturnOrderTrigger) and copied to
+           Approval_Decision_Reason__c. The buyer is emailed the outcome.
+```
+
+| Type | Items |
+|---|---|
+| Fields | ReturnOrder: `Approval_Status__c`, `Approval_Decision_Reason__c`, `Requires_Approval__c`, `Approval_Trigger_Reason__c`, `Order_Total_For_Approval__c`; settings: `Approval_Threshold__c` (2000), `Fee_Required_Reason__c` (`FEE_REQUIRED`) |
+| Approval | `ReturnOrder.Return_Approval` approval process, field updates in `workflows/ReturnOrder.workflow-meta.xml`, queue `Return_Approvers` |
+| Guards | Validation rules: `Approval_Decision_Requires_Permission`, `Approved_Status_Requires_Approval` (ReturnOrder), `Fee_Line_Override_Requires_Permission` (ReturnOrderLineItem); `ReturnOrderLineItemTrigger` + `ReturnFeeLineGuard` block deleting fee lines; custom permissions `Approve_Returns`, `Override_Return_Fee` |
+| Access | Permission sets `Pinewick_Returns_Approver` (Gabe only) and `Pinewick_Returns_Buyer` (storefront read access) |
+| Apex | `ReturnApprovalService`, `ReturnApprovalEvaluateAction` (flow action "Evaluate Return Approval"), `ReturnApprovalTest`; `ReturnOrderTrigger` now also calls the approval service |
+| LWC | `returnRequestStatus`: buyer status card for LWR / record pages (approval, RMA number, label or drop-off) |
+
+### Setup after deploy
+1. Create or confirm Gabe's user. Add him to the `Return Approvers` queue and assign `Pinewick_Returns_Approver`. Do not assign it to branch staff.
+2. Assign `Pinewick_Returns_Buyer` to storefront buyers and add `returnRequestStatus` to the LWR return detail page.
+3. Add API value `FEE_REQUIRED` (label "Fee Required", per SS2-2/SS2-5) to `ReturnOrderLineItem.ReasonForReturn` (in source: `standardValueSets/ReturnOrderLineItemReasonForReturn`, which keeps the eight existing values and their Damaged default).
+
+### RMA_Return wiring (addition to SS2-3's)
+After **Register RMA Submission** (when it returns no error), call **Evaluate Return Approval** with the ReturnOrder Id. Show "Waiting for approval" plus the reason when `Requires Approval` is true, otherwise "Requested".
+
+### Decisions (12-15)
+- **Threshold basis:** confirmed as `OrderSummary.GrandTotalAmount`, the full order with tax, delivery and fees.
+- **Fee Required:** added as a ReasonForReturn value. Fee exceptions below the threshold still route to Gabe.
+- **Platform support:** approval process and workflow field updates on ReturnOrder are accepted on the validation deploy's result.
+- **Fee lines:** deletes are now blocked for anyone without `Override_Return_Fee`, whatever their profile.
+
+### Still open
+- **Gabe's user:** no such user exists in the dev org. Routing uses the `Return_Approvers` queue, so no username is hard-coded.

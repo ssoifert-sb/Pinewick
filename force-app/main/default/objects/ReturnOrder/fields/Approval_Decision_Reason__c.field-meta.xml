@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Decision_Reason__c</fullName>
+    <description>SS2-4: required reason for the approve or reject decision; copied from the approval comments.</description>
+    <label>Approval Decision Reason</label>
+    <length>4000</length>
+    <trackHistory>true</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

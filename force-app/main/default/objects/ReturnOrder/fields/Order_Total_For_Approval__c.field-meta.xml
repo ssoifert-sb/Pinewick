@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Total_For_Approval__c</fullName>
+    <description>SS2-4: OrderSummary.GrandTotalAmount captured when the return was evaluated.</description>
+    <label>Order Total for Approval</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

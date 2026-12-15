@@ -53,11 +53,13 @@ public with sharing class RmaSubmissionCheckAction {
         }
 
         Map<String, ReturnOrder> existingByKey = new Map<String, ReturnOrder>();
-        for (ReturnOrder existing : [
-                SELECT Id, Submission_Key__c, RMA_Submission_Status__c
-                FROM ReturnOrder
-                WHERE Submission_Key__c IN :keys AND Status != 'Canceled'
-        ]) {
+        Map<String, Object> queryBinds = new Map<String, Object>{ 'submissionKeys' => keys };
+        List<ReturnOrder> existingRecords = (List<ReturnOrder>) Database.queryWithBinds(
+                'SELECT Id, Submission_Key__c, RMA_Submission_Status__c '
+                + 'FROM ReturnOrder WHERE Submission_Key__c IN :submissionKeys AND Status != \'Canceled\'',
+                queryBinds,
+                AccessLevel.USER_MODE);
+        for (ReturnOrder existing : existingRecords) {
             existingByKey.put(existing.Submission_Key__c, existing);
         }
 

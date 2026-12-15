@@ -29,7 +29,9 @@ public inherited sharing class RmaSettings {
                         Branch_Queue__c = 'Branch_Dropoff_Returns',
                         Submit_On_Status__c = 'Approved',
                         Dropoff_Window_Business_Days__c = 10,
-                        Callout_Timeout_Ms__c = 30000
+                        Callout_Timeout_Ms__c = 30000,
+                        Approval_Threshold__c = 2000,
+                        Fee_Required_Reason__c = 'FEE_REQUIRED'
                 );
             }
         }
