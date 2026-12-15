@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Summary__c</fullName>
+    <description>SS2-6: order the claimed product was bought on.</description>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Order Summary</label>
+    <referenceTo>OrderSummary</referenceTo>
+    <relationshipLabel>Warranty Claims</relationshipLabel>
+    <relationshipName>Warranty_Claims</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

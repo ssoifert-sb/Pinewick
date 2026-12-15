@@ -37,7 +37,10 @@ export default class ReturnLineSelector extends LightningElement {
         try {
             const options = await getReturnOptions({ orderSummaryId: this.orderSummaryId });
             this.reasonOptions = options.reasons;
-            this.warrantyClaimUrl = options.warrantyClaimUrl;
+            // SS2-6: open the warranty form with this order preloaded.
+            this.warrantyClaimUrl = options.warrantyClaimUrl
+                ? `${options.warrantyClaimUrl}${options.warrantyClaimUrl.includes('?') ? '&' : '?'}orderSummaryId=${this.orderSummaryId}`
+                : null;
             this.rows = options.lines.map((line) => ({
                 ...line,
                 key: line.fulfillmentOrderLineItemId,

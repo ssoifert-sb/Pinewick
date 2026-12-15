@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipped_Serial_Numbers__c</fullName>
+    <description>SS2-6: serial numbers shipped on this line, one per line or comma-separated, from the ERP shipment integration.</description>
+    <label>Shipped Serial Numbers</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>
