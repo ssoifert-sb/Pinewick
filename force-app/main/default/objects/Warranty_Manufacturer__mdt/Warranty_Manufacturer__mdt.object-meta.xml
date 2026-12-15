@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>SS2-8: how each manufacturer takes warranty claims. CSV/Email for the agreed three; everyone else is Staff Managed. No portal integrations.</description>
+    <label>Warranty Manufacturer</label>
+    <pluralLabel>Warranty Manufacturers</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

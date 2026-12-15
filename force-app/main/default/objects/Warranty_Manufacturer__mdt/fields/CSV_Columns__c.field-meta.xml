@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CSV_Columns__c</fullName>
+    <description>Comma-separated Case field paths in column order, each optionally Header=Field, e.g. Claim=CaseNumber,Serial=Warranty_Serial_Number__c,Customer=Account.Name</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>CSV Columns</label>
+    <length>4000</length>
+    <visibleLines>3</visibleLines>
+    <type>LongTextArea</type>
+</CustomField>

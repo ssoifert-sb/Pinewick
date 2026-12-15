@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturer_Decision_After_Sent</fullName>
+    <active>true</active>
+    <description>SS2-8: decisions follow submission.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Manufacturer_Decision__c, &quot;&quot;)), ISBLANK(Sent_To_Manufacturer_At__c))</errorConditionFormula>
+    <errorDisplayField>Manufacturer_Decision__c</errorDisplayField>
+    <errorMessage>Send the claim to the manufacturer (or mark it sent) before recording a decision.</errorMessage>
+</ValidationRule>

@@ -8,7 +8,7 @@
             <ul class="slds-has-dividers_bottom-space slds-m-top_small">
                 <template for:each={claims} for:item="claim">
                     <li key={claim.caseId} class="slds-item">
-                        <p><strong>Claim {claim.caseNumber}</strong> · {claim.status}</p>
+                        <p><strong>Claim {claim.caseNumber}</strong> · {claim.status}<template lwc:if={claim.decision}>: {claim.decision}</template></p>
                         <p class="slds-text-body_small">{claim.productModel} · Serial {claim.serialNumber} · Submitted
                             <lightning-formatted-date-time value={claim.submitted}></lightning-formatted-date-time></p>
                     </li>
