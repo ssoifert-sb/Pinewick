@@ -39,7 +39,7 @@ private class ReturnApprovalTest {
 
     private static void useThreshold(Decimal threshold) {
         RmaSettings.testOverride = new Pinewick_RMA_Setting__mdt(Approval_Threshold__c = threshold,
-                Fee_Required_Reason__c = 'Fee Required', Submit_On_Status__c = 'Approved');
+                Fee_Required_Reason__c = 'FEE_REQUIRED', Submit_On_Status__c = 'Approved');
     }
 
     private static ReturnOrder reload(Id recordId) {
@@ -91,7 +91,7 @@ private class ReturnApprovalTest {
     @IsTest
     static void feeRequiredIsRoutedRegardlessOfTotal() {
         useThreshold(1000000);
-        ReturnOrder record = newRegisteredReturn('Fee Required');
+        ReturnOrder record = newRegisteredReturn('FEE_REQUIRED');
         ReturnApprovalEvaluateAction.ReturnApprovalEvaluateActionResponse response =
                 ReturnApprovalEvaluateAction.execute(new List<Id>{ record.Id })[0];
         System.assertEquals(true, response.requiresApproval);
