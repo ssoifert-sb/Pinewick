@@ -154,7 +154,7 @@ private class ReturnApprovalTest {
     @IsTest
     static void staffWithoutPermissionCannotDecideOrSkipApproval() {
         useThreshold(1000000);
-        ReturnOrder record = newRegisteredReturn('Fee Required');
+        ReturnOrder record = newRegisteredReturn('FEE_REQUIRED');
         ReturnApprovalEvaluateAction.execute(new List<Id>{ record.Id });
 
         Database.SaveResult clearEligibility = Database.update(new ReturnOrder(Id = record.Id,

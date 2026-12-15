@@ -42,7 +42,7 @@
         <label>Other</label>
     </standardValue>
     <standardValue>
-        <fullName>Fee Required</fullName>
+        <fullName>FEE_REQUIRED</fullName>
         <default>false</default>
         <label>Fee Required</label>
     </standardValue>
