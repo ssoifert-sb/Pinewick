@@ -1,0 +1,67 @@
+<template>
+    <template lwc:if={loading}>
+        <lightning-spinner alternative-text="Loading order lines" size="small"></lightning-spinner>
+    </template>
+    <template lwc:elseif={loadError}>
+        <p class="slds-text-color_error">{loadError}</p>
+    </template>
+    <template lwc:elseif={hasRows}>
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+            <div>
+                <lightning-button label="Select all eligible" onclick={handleSelectAll} disabled={noEligible}
+                    class="select-all"></lightning-button>
+                <lightning-button variant="base" label="Clear" onclick={handleClearAll} class="slds-m-left_small"></lightning-button>
+            </div>
+            <p class="slds-text-body_small">{selectedCount} selected</p>
+        </div>
+
+        <ul class="slds-has-dividers_bottom-space">
+            <template for:each={rows} for:item="row">
+                <li key={row.key} class={row.rowClass}>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small slds-p-vertical_x-small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input type="checkbox" label={row.productName} data-key={row.key}
+                                checked={row.selected} disabled={row.disabled} onchange={handleToggle}></lightning-input>
+                            <p class="slds-text-body_small slds-text-color_weak">
+                                {row.sku} · Shipped {row.shippedQuantity}
+                                <template lwc:if={row.shipDate}> on <lightning-formatted-date-time value={row.shipDate} time-zone="UTC"></lightning-formatted-date-time></template>
+                            </p>
+                            <template lwc:if={row.ineligibleReason}>
+                                <p class="slds-text-body_small reason">{row.ineligibleReason}</p>
+                            </template>
+                            <template lwc:if={row.isHazmat}>
+                                <p class="slds-text-body_small">Hazmat: drop off at your home branch.</p>
+                            </template>
+                        </div>
+                        <template lwc:if={row.selected}>
+                            <div class="slds-col slds-size_1-of-3 slds-medium-size_2-of-12">
+                                <lightning-input type="number" label="Quantity" data-key={row.key} value={row.quantity}
+                                    min="1" max={row.maxQuantity} step="1" required onchange={handleQuantity}
+                                    message-when-range-overflow="More than was shipped on this line"></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_2-of-3 slds-medium-size_3-of-12">
+                                <lightning-combobox label="Reason" data-key={row.key} value={row.reasonCode}
+                                    options={reasonOptions} required onchange={handleReason}></lightning-combobox>
+                            </div>
+                            <template lwc:if={row.needsCondition}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                                    <lightning-combobox label="Condition" data-key={row.key} value={row.condition}
+                                        options={conditionOptions} required onchange={handleCondition}></lightning-combobox>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </li>
+            </template>
+        </ul>
+
+        <template lwc:if={warrantyClaimUrl}>
+            <p class="slds-m-top_small slds-text-body_small">
+                Product defective? <a href={warrantyClaimUrl}>Start a warranty claim</a> instead of a return.
+            </p>
+        </template>
+    </template>
+    <template lwc:else>
+        <p>No shipped items on this order can be returned yet.</p>
+    </template>
+</template>

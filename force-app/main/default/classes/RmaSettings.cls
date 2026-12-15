@@ -31,7 +31,10 @@ public inherited sharing class RmaSettings {
                         Dropoff_Window_Business_Days__c = 10,
                         Callout_Timeout_Ms__c = 30000,
                         Approval_Threshold__c = 2000,
-                        Fee_Required_Reason__c = 'FEE_REQUIRED'
+                        Fee_Required_Reason__c = 'FEE_REQUIRED',
+                        Standard_Window_Days__c = 30,
+                        Blanket_Window_Days__c = 90,
+                        Warranty_Claim_URL__c = '/contactsupport'
                 );
             }
         }
