@@ -43,21 +43,32 @@ private class RmaSubmissionTest {
         }
     }
 
+    private static void assignPermissionSet(String permissionSetName) {
+        List<SObject> matches = Database.query(
+                'SELECT Id FROM PermissionSet WHERE Name = \'' + String.escapeSingleQuotes(permissionSetName) + '\'',
+                AccessLevel.SYSTEM_MODE);
+        System.assertEquals(1, matches.size(), 'Expected permission set: ' + permissionSetName);
+        Database.insert(new PermissionSetAssignment(AssigneeId = UserInfo.getUserId(),
+                PermissionSetId = (Id) matches[0].get('Id')), AccessLevel.SYSTEM_MODE);
+    }
+
     @TestSetup
     static void setup() {
-        Location home = new Location(Name = 'Home Branch', LocationType = 'Warehouse', Email = 'branch@example.com');
-        Location other = new Location(Name = 'Other Branch', LocationType = 'Warehouse');
-        insert new List<Location>{ home, other };
+        assignPermissionSet('Pinewick_Returns_Buyer');
+
+        Schema.Location home = new Schema.Location(Name = 'Home Branch', LocationType = 'Warehouse', Email = 'branch@example.com');
+        Schema.Location other = new Schema.Location(Name = 'Other Branch', LocationType = 'Warehouse');
+        Database.insert(new List<Schema.Location>{ home, other }, AccessLevel.SYSTEM_MODE);
 
         Account withBranch = new Account(Name = 'Brightline', Home_Branch__c = home.Id);
         Account noBranch = new Account(Name = 'No Branch Co');
-        insert new List<Account>{ withBranch, noBranch };
-        insert new Contact(LastName = 'Carla', Email = 'carla@example.com', AccountId = withBranch.Id);
+        Database.insert(new List<Account>{ withBranch, noBranch }, AccessLevel.SYSTEM_MODE);
+        Database.insert(new Contact(LastName = 'Carla', Email = 'carla@example.com', AccountId = withBranch.Id), AccessLevel.SYSTEM_MODE);
 
-        insert new List<Product2>{
+        Database.insert(new List<Product2>{
                 new Product2(Name = 'Widget', ProductCode = 'W-1', IsActive = true, Hazmat__c = false),
                 new Product2(Name = 'Aerosol', ProductCode = 'A-1', IsActive = true, Hazmat__c = true)
-        };
+        }, AccessLevel.SYSTEM_MODE);
     }
 
     private static ReturnOrder newReturn(String accountName, String productName) {
@@ -144,8 +155,8 @@ private class RmaSubmissionTest {
 
     @IsTest
     static void hazmatUsesHomeBranchOnly() {
-        Location home = [SELECT Id FROM Location WHERE Name = 'Home Branch'];
-        Location other = [SELECT Id FROM Location WHERE Name = 'Other Branch'];
+        Schema.Location home = [SELECT Id FROM Location WHERE Name = 'Home Branch'];
+        Schema.Location other = [SELECT Id FROM Location WHERE Name = 'Other Branch'];
 
         ReturnOrder defaulted = newReturn('Brightline', 'Aerosol');
         RmaSubmissionRegisterAction.RmaSubmissionRegisterActionResponse ok = register(defaulted.Id, 'K1', null);

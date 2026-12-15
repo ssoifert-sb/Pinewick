@@ -107,7 +107,7 @@ public without sharing class RmaNotificationService {
                 continue;
             }
             String name = item.Product2 == null ? 'Item' : item.Product2.Name;
-            String qty = item.QuantityReturned == null ? '0' : Decimal.valueOf(item.QuantityReturned).stripTrailingZeros().toPlainString();
+            String qty = item.QuantityReturned == null ? '0' : item.QuantityReturned.stripTrailingZeros().toPlainString();
             lines.add('- ' + name + ' x ' + qty);
         }
         return String.join(lines, '\n');
