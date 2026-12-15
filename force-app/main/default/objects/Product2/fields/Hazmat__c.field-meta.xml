@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hazmat__c</fullName>
+    <description>SS2-3: aerosol/Hazmat items cannot be shipped by the buyer and must be dropped at the home branch.</description>
+    <defaultValue>false</defaultValue>
+    <label>Hazmat</label>
+    <type>Checkbox</type>
+</CustomField>

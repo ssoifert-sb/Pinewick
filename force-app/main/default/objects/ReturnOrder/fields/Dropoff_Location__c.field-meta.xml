@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dropoff_Location__c</fullName>
+    <description>SS2-3: buyer-selected home branch for Hazmat drop-off returns.</description>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Drop-off Location</label>
+    <referenceTo>Location</referenceTo>
+    <relationshipLabel>Drop-off Return Orders</relationshipLabel>
+    <relationshipName>Dropoff_Return_Orders</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
